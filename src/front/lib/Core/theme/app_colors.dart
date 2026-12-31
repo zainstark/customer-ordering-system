@@ -2,24 +2,24 @@ import 'package:flutter/material.dart';
 
 abstract class VibrantCravingsColors {
   // --- Light palette ---
-  static const Color lightSurface = Color(0xFFF9F9F9);
+  static const Color lightSurface = Color(0xFFFFFAF4);
   static const Color lightSurfaceDim = Color(0xFFDADADA);
-  static const Color lightSurfaceBright = Color(0xFFF9F9F9);
+  static const Color lightSurfaceBright = Color(0xFFFFFAF4);
   static const Color lightSurfaceContainerLowest = Color(0xFFFFFFFF);
   static const Color lightSurfaceContainerLow = Color(0xFFF3F3F3);
   static const Color lightSurfaceContainer = Color(0xFFEEEEEE);
   static const Color lightSurfaceContainerHigh = Color(0xFFE8E8E8);
   static const Color lightSurfaceContainerHighest = Color(0xFFE2E2E2);
-  static const Color lightOnSurface = Color(0xFF1A1C1C);
+  static const Color lightOnSurface = Color(0xFF261C18);
   static const Color lightOnSurfaceVariant = Color(0xFF5A4136);
   static const Color lightInverseSurface = Color(0xFF2F3131);
   static const Color lightInverseOnSurface = Color(0xFFF1F1F1);
   static const Color lightOutline = Color(0xFF8E7164);
   static const Color lightOutlineVariant = Color(0xFFE2BFB0);
-  static const Color lightSurfaceTint = Color(0xFFA04100);
-  static const Color lightPrimary = Color(0xFFA04100);
+  static const Color lightSurfaceTint = Color(0xFFB33613);
+  static const Color lightPrimary = Color(0xFFB33613);
   static const Color lightOnPrimary = Color(0xFFFFFFFF);
-  static const Color lightPrimaryContainer = Color(0xFFFF6B00);
+  static const Color lightPrimaryContainer = Color(0xFFFFBE89);
   static const Color lightOnPrimaryContainer = Color(0xFF572000);
   static const Color lightInversePrimary = Color(0xFFFFB693);
   static const Color lightSecondary = Color(0xFF5F5E5E);
@@ -34,8 +34,8 @@ abstract class VibrantCravingsColors {
   static const Color lightOnError = Color(0xFFFFFFFF);
   static const Color lightErrorContainer = Color(0xFFFFDAD6);
   static const Color lightOnErrorContainer = Color(0xFF93000A);
-  static const Color lightBackground = Color(0xFFF9F9F9);
-  static const Color lightOnBackground = Color(0xFF1A1C1C);
+  static const Color lightBackground = Color(0xFFFFFAF4);
+  static const Color lightOnBackground = Color(0xFF261C18);
   static const Color lightSurfaceVariant = Color(0xFFE2E2E2);
 
   // --- Dark palette ---
@@ -56,9 +56,9 @@ abstract class VibrantCravingsColors {
   static const Color darkSurfaceTint = Color(0xFFFFB693);
   static const Color darkPrimary = Color(0xFFFFB693);
   static const Color darkOnPrimary = Color(0xFF561F00);
-  static const Color darkPrimaryContainer = Color(0xFFFF6B00);
+  static const Color darkPrimaryContainer = Color(0xFFFFBE89);
   static const Color darkOnPrimaryContainer = Color(0xFF572000);
-  static const Color darkInversePrimary = Color(0xFFA04100);
+  static const Color darkInversePrimary = Color(0xFFB33613);
   static const Color darkSecondary = Color(0xFFC9C3E2);
   static const Color darkOnSecondary = Color(0xFF312D46);
   static const Color darkSecondaryContainer = Color(0xFF4A465F);
@@ -76,5 +76,5 @@ abstract class VibrantCravingsColors {
   static const Color darkSurfaceVariant = Color(0xFF41312A);
 
   // --- Brand constant (same in both modes) ---
-  static const Color electricOrange = Color(0xFFFF6B00);
+  static const Color electricOrange = Color(0xFFFFBE89);
 }

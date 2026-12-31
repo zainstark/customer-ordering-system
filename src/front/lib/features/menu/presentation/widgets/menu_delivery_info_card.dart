@@ -19,6 +19,7 @@ class MenuDeliveryInfoCard extends StatelessWidget {
 
     return MenuSurfaceCard(
       child: Container(
+        width: double.infinity,
         decoration: BoxDecoration(
           color: colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
@@ -29,7 +30,7 @@ class MenuDeliveryInfoCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
-              Icons.bolt_outlined,
+              Icons.receipt_long_outlined,
               size: AppDimensions.iconXl,
               color: colorScheme.onPrimaryContainer,
             ),

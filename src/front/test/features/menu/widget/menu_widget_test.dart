@@ -148,6 +148,6 @@ void main() {
 
     expect(find.text('Burgers'), findsWidgets);
     expect(find.text('Classic Burger'), findsOneWidget);
-    expect(find.text('Popular picks in this category'), findsOneWidget);
+    expect(find.text('Select a dish for details'), findsOneWidget);
   });
 }

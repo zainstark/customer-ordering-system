@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/Core/utils/app_assets.dart';
 import 'package:frontend/Core/utils/app_dimensions.dart';
 
 class MenuHighlightBanner extends StatelessWidget {
@@ -6,49 +7,26 @@ class MenuHighlightBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
     return Container(
-      height: 220,
+      constraints: const BoxConstraints(minHeight: 220),
+      alignment: Alignment.bottomLeft,
+      padding: const EdgeInsets.all(AppDimensions.paddingXl),
       decoration: BoxDecoration(
+        color: const Color(0xFF29150E),
         borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
-        gradient: LinearGradient(
-          colors: [colorScheme.primaryContainer, colorScheme.tertiaryContainer],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+        image: const DecorationImage(
+          image: AssetImage(AppAssets.login),
+          fit: BoxFit.cover,
+          opacity: .62,
         ),
       ),
-      padding: const EdgeInsets.all(AppDimensions.paddingXl),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.paddingMd,
-              vertical: AppDimensions.paddingXs,
-            ),
-            decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerLowest.withValues(alpha: .3),
-              borderRadius: BorderRadius.circular(AppDimensions.radiusMax),
-            ),
-            child: SelectableText('LIMITED OFFER', style: textTheme.labelSmall),
-          ),
-          const Spacer(),
-          SelectableText(
-            '50% off your first order',
-            style: textTheme.headlineLarge?.copyWith(
-              color: colorScheme.onPrimaryContainer,
-            ),
-          ),
-          const SizedBox(height: AppDimensions.spacingSm),
-          SelectableText(
-            'Use code START50 at checkout',
-            style: textTheme.bodyLarge?.copyWith(
-              color: colorScheme.onPrimaryContainer.withValues(alpha: .8),
-            ),
-          ),
-        ],
+      child: Text(
+        'What are you\ncraving today?',
+        style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+          color: Colors.white,
+          fontWeight: FontWeight.w800,
+          shadows: const [Shadow(blurRadius: 12, color: Colors.black)],
+        ),
       ),
     );
   }

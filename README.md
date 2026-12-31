@@ -1,65 +1,28 @@
-# Whatever — Customer Ordering System
+# Forklane
 
-A full-stack food ordering platform with a Django REST API backend and a Flutter frontend.
+![Forklane menu and cart on mobile](Docs/portfolio/forklane.jpg)
 
----
+Forklane is a restaurant ordering app built with Flutter and Django REST Framework. Customers can browse dishes, review fees before checkout, and follow an order from preparation to delivery.
 
-## Table of Contents
+[Setup](#getting-started) · [Architecture](#architecture) · [Tests](#running-tests) · [API reference](#api-overview) · [Original project demo](https://drive.google.com/file/d/12moR1I3bPYYg0w_def6fO0NkdAu-fZeC/view)
 
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Architecture](#architecture)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-    - [Prerequisites](#prerequisites)
-    - [Backend Setup](#backend-setup)
-    - [Frontend Setup](#frontend-setup)
-- [Running the Project](#running-the-project)
-- [Running Tests](#running-tests)
-- [API Overview](#api-overview)
-- [Updating Order Status (Admin Utility)](#updating-order-status-admin-utility)
+## Inside the app
 
----
+| Browse by category | Review quantities and fees |
+| --- | --- |
+| ![Menu with categories and dish cards](Docs/portfolio/menu.jpg) | ![Shopping cart with delivery fee and taxes](Docs/portfolio/cart.jpg) |
+| **Sign in** | **Create an account in dark mode** |
+| ![Sign-in form](Docs/portfolio/login.jpg) | ![Registration form in dark mode](Docs/portfolio/signup.jpg) |
 
-## Features
+The mockups show the Flutter web build at phone and desktop widths with sample menu and cart data.
 
-|Feature|Description|
-|---|---|
-|**Authentication**|JWT-based register and login with brute-force lockout (5 failed attempts → 15-minute lockout)|
-|**Menu Browsing**|Retrieve active catalogs and available items with search and category filtering|
-|**Cart Management**|Add, update, and remove items; price snapshots; cart validation against live menu prices|
-|**Order Placement**|Convert cart to order atomically; live DB pricing; idempotency guard against double-clicks|
-|**Payment Processing**|Stripe-backed payment sessions; CASH and CARD support; webhook handling; retry logic|
-|**Order Tracking**|Real-time status timeline with progress percentage and estimated time|
-|**Notifications**|In-app notifications for order events; paginated list; mark as read / mark all as read|
+## Engineering highlights
 
----
+- **Cart validation.** The API compares saved prices with the live menu before checkout so a customer can review changes.
+- **Order creation.** A database transaction groups the order and its items. An idempotency check guards against duplicate submissions.
+- **Payment and tracking.** The backend supports cash and Stripe payment sessions. Customers can check the status timeline and read order notifications.
 
-## Screenshots
-
-The following screenshots are stored in the `Docs/` folder:
-
-<table>
-    <tr>
-        <td><img src="Docs/1.png" alt="Screenshot 1" width="100%"></td>
-        <td><img src="Docs/2.png" alt="Screenshot 2" width="100%"></td>
-    </tr>
-    <tr>
-        <td><img src="Docs/3.png" alt="Screenshot 3" width="100%"></td>
-        <td><img src="Docs/4.png" alt="Screenshot 4" width="100%"></td>
-    </tr>
-    <tr>
-        <td><img src="Docs/5.png" alt="Screenshot 5" width="100%"></td>
-        <td><img src="Docs/6.png" alt="Screenshot 6" width="100%"></td>
-    </tr>
-    <tr>
-        <td><img src="Docs/7.png" alt="Screenshot 7" width="100%"></td>
-        <td><img src="Docs/8.png" alt="Screenshot 8" width="100%"></td>
-    </tr>
-</table>
-
----
+See the [Flutter client](src/front/README.md), [Django backend](src/back/README.md), and [database relationships](Docs/ERD.md).
 
 ## Architecture
 
@@ -224,6 +187,8 @@ flutter pub get
 
 ---
 
+For card payments, replace the test placeholder in [StripeService](src/front/lib/Core/services/stripe_service.dart) with your Stripe publishable key. Keep secret keys on the backend.
+
 ## Running the Project
 
 ### Backend
@@ -263,7 +228,14 @@ Make sure the backend is running before launching the Flutter app.
 
 ## Running Tests
 
-All test commands must be run from `src/back` with the virtual environment active.
+Run the Flutter unit and widget tests from the repository root.
+
+```bash
+cd src/front
+flutter test
+```
+
+In a separate terminal, run the Django checks and tests from the repository root.
 
 ```bash
 cd src/back
@@ -329,9 +301,3 @@ python update_status.py 4a9122b7-c2da-4a2e-8261-8bf4d8d2c56d PREPARING
 ```
 
 This updates the order row and appends a new entry to `order_status_history`, which is reflected immediately in the tracking endpoint.
-
----
-
-## Demo Video:
-
-[https://drive.google.com/file/d/12moR1I3bPYYg0w_def6fO0NkdAu-fZeC/view]

@@ -1,6 +1,13 @@
-# Playwright E2E Testing Suite Documentation
+# Forklane end-to-end tests
 
-This documentation covers the End-to-End (E2E) and API contract testing suite implemented for the **Customer Ordering System (COS)**. The test suite bridges the **Django REST Framework (DRF)** backend (running on port `8000`) and the **Flutter Web** frontend (running on port `3000`) to guarantee system reliability, performance, and security.
+The Playwright suite covers the Django REST API on port `8000` and the Flutter web client on port `3000`. Once both services are running, run these commands from the repository root.
+
+```bash
+cd e2e
+npm ci
+npx playwright install
+npm test
+```
 
 ---
 

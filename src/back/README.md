@@ -1,6 +1,6 @@
-# Whatever — Backend
+# Forklane — Backend
 
-A Django REST Framework backend for the **ZestyBite Customer Ordering System**, supporting a full food-ordering workflow: authentication, menu browsing, cart management, order placement, payment processing, order tracking, and in-app notifications.
+A Django REST Framework backend for the **Forklane Customer Ordering System**, supporting a full food-ordering workflow: authentication, menu browsing, cart management, order placement, payment processing, order tracking, and in-app notifications.
 
 ---
 

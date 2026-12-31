@@ -96,7 +96,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
           await stripe.Stripe.instance.initPaymentSheet(
             paymentSheetParameters: stripe.SetupPaymentSheetParameters(
               paymentIntentClientSecret: session.clientSecret,
-              merchantDisplayName: 'Customer Ordering System',
+              merchantDisplayName: 'Forklane',
             ),
           );
           

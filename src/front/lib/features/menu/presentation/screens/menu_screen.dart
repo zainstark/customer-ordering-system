@@ -77,6 +77,16 @@ class MenuScreen extends StatelessWidget {
                               ),
                               child: ChoiceChip(
                                 label: Text(category.label),
+                                labelStyle: TextStyle(
+                                  color: selected
+                                      ? Theme.of(
+                                          context,
+                                        ).colorScheme.onPrimaryContainer
+                                      : Theme.of(context).colorScheme.onSurface,
+                                ),
+                                checkmarkColor: Theme.of(
+                                  context,
+                                ).colorScheme.onPrimaryContainer,
                                 selected: selected,
                                 onSelected: (_) => context
                                     .read<MenuCubit>()
@@ -95,8 +105,8 @@ class MenuScreen extends StatelessWidget {
                           SizedBox(width: AppDimensions.spacingLg),
                           Expanded(
                             child: MenuDeliveryInfoCard(
-                              title: 'Fastest delivery in town',
-                              subtitle: 'Average delivery time: 22 mins',
+                              title: 'Track your order',
+                              subtitle: 'See updates in Orders',
                             ),
                           ),
                         ],
@@ -105,14 +115,14 @@ class MenuScreen extends StatelessWidget {
                       const MenuHighlightBanner(),
                       const SizedBox(height: AppDimensions.spacingLg),
                       const MenuDeliveryInfoCard(
-                        title: 'Fastest delivery in town',
-                        subtitle: 'Average delivery time: 22 mins',
+                        title: 'Track your order',
+                        subtitle: 'See updates in Orders',
                       ),
                     ],
                     const SizedBox(height: AppDimensions.spacingXxl),
                     MenuSectionHeader(
                       title: _selectedCategoryLabel(state),
-                      subtitle: 'Popular picks in this category',
+                      subtitle: 'Select a dish for details',
                     ),
                     const SizedBox(height: AppDimensions.spacingLg),
                     GridView.builder(
