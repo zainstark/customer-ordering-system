@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (_, _) => MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        title: 'Restaurant Ordering',
+        title: 'Forklane',
         theme: appLightTheme(),
         darkTheme: appDarkTheme(),
         themeMode: ThemeMode.system,

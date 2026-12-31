@@ -72,8 +72,10 @@ class _ShellTopBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SelectableText(
-            'Whatever',
+          Icon(Icons.restaurant_rounded, color: colorScheme.primary),
+          const SizedBox(width: 6),
+          Text(
+            'Forklane',
             style: textTheme.headlineSmall?.copyWith(
               color: colorScheme.primary,
             ),

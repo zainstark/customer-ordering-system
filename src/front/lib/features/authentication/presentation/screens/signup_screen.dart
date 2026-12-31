@@ -60,13 +60,6 @@ class _SignupScreenState extends State<SignupScreen> {
           else
             _buildFormPanel(cs, isWide: false),
 
-          // ── Help FAB (desktop only) ───────────────────────────────────
-          if (isWideLayout)
-            Positioned(
-              bottom: AppDimensions.spacingLg,
-              right: AppDimensions.spacingLg,
-              child: _buildHelpFab(cs),
-            ),
         ],
       ),
     );
@@ -94,8 +87,8 @@ class _SignupScreenState extends State<SignupScreen> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  cs.surface.withValues(alpha: .9),
-                  cs.surface.withValues(alpha: .15),
+                  const Color(0xEF160D09),
+                  const Color(0x41160D09),
                   Colors.transparent,
                 ],
                 begin: Alignment.bottomCenter,
@@ -116,16 +109,16 @@ class _SignupScreenState extends State<SignupScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Whatever',
+                'Forklane',
                 style: textTheme.displayLarge?.copyWith(
-                  color: cs.primary,
+                  color: Colors.white,
                   letterSpacing: -0.96, // −0.02 × 48px
                 ),
               ),
               const SizedBox(height: AppDimensions.spacingMd),
               Text(
-                'Join our community and discover exquisite culinary experiences delivered to your door.',
-                style: textTheme.titleMedium?.copyWith(color: cs.onSurface),
+                'Create an account to order and track your meals.',
+                style: textTheme.titleMedium?.copyWith(color: Colors.white),
               ),
             ],
           ),
@@ -155,11 +148,11 @@ class _SignupScreenState extends State<SignupScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // ── Mobile-only ZestyBite heading ───────────────────
+                  // ── Mobile-only Forklane heading ───────────────────
                   if (!isWide) ...[
                     Center(
                       child: Text(
-                        'ZestyBite',
+                        'Forklane',
                         style: textTheme.headlineLarge?.copyWith(
                           color: cs.primary,
                           fontWeight: FontWeight.w800,
@@ -215,7 +208,7 @@ class _SignupScreenState extends State<SignupScreen> {
                             controller: _emailController,
                             keyboardType: TextInputType.emailAddress,
                             style: textTheme.bodyLarge?.copyWith(color: cs.onSurface),
-                            decoration: _fieldDecoration(cs, hint: 'chef@zestybite.com'),
+                            decoration: _fieldDecoration(cs, hint: 'you@example.com'),
                             validator: (v) {
                               if (v == null || v.trim().isEmpty) {
                                 return 'Please enter your email';
@@ -412,32 +405,6 @@ class _SignupScreenState extends State<SignupScreen> {
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppDimensions.radiusXl),
         borderSide: BorderSide(color: cs.error, width: 1.5),
-      ),
-    );
-  }
-
-  
-  /// Glass-morphism help button (desktop only).
-  Widget _buildHelpFab(ColorScheme cs) {
-    return Container(
-      width: 48,
-      height: 48,
-      decoration: BoxDecoration(
-        color: cs.surfaceContainerHigh.withValues(alpha: .85),
-        shape: BoxShape.circle,
-        border: Border.all(color: cs.outlineVariant.withValues(alpha: .35)),
-        boxShadow: [
-          BoxShadow(
-            color: cs.onSurface.withValues(alpha: .1),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: IconButton(
-        icon: Icon(Icons.help_outline, color: cs.primary),
-        onPressed: () {},
-        tooltip: 'Help',
       ),
     );
   }

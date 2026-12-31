@@ -1,11 +1,11 @@
 {
-    "name": "frontend",
-    "short_name": "frontend",
+    "name": "Forklane",
+    "short_name": "Forklane",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#B33613",
+    "theme_color": "#B33613",
+    "description": "Browse the menu, order meals and track your order with Forklane.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

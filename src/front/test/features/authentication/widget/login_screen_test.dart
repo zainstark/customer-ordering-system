@@ -64,7 +64,7 @@ void main() {
       );
 
       expect(
-        find.text('Welcome Back'),
+        find.text('Welcome back'),
         findsOneWidget,
       );
 

@@ -22,13 +22,14 @@ class CartItemCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final compact = MediaQuery.sizeOf(context).width < 500;
 
     return AppSurfaceCard(
       child: Row(
         children: [
           SizedBox(
-            width: 88,
-            height: 88,
+            width: compact ? 56 : 88,
+            height: compact ? 56 : 88,
             child: AppNetworkImage(
               imageUrl: model.imageUrl,
               borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
@@ -39,15 +40,15 @@ class CartItemCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SelectableText(model.title, style: textTheme.headlineMedium),
+                SelectableText(
+                  model.title,
+                  style: compact
+                      ? textTheme.titleMedium
+                      : textTheme.headlineMedium,
+                ),
                 const SizedBox(height: AppDimensions.spacingXs),
                 SelectableText(model.subtitle, style: textTheme.bodyMedium),
                 const SizedBox(height: AppDimensions.spacingMd),
-                SelectableText(
-                  'cart_item_id: ${model.id} • menu_item_id: ${model.menuItemId}',
-                  style: textTheme.labelSmall,
-                ),
-                const SizedBox(height: AppDimensions.spacingSm),
                 SelectableText(
                   '\$${(model.unitPrice * model.quantity).toStringAsFixed(2)}',
                   style: textTheme.headlineMedium?.copyWith(
@@ -61,6 +62,7 @@ class CartItemCard extends StatelessWidget {
           Column(
             children: [
               IconButton(
+                tooltip: "Remove item",
                 onPressed: onRemove,
                 icon: const Icon(Icons.delete_outline),
               ),
