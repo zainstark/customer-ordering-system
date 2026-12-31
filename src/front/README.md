@@ -1,4 +1,4 @@
-# Frontend — Customer Ordering System
+# Forklane — Flutter client
 
 A Flutter application for the customer ordering system. Supports web, desktop (macOS, Windows, Linux), and mobile (iOS, Android).
 

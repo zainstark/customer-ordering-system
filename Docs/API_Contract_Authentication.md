@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document covers all API contracts for the **ZestyBite** backend. It includes the Authentication and Notifications features.
+This document covers all API contracts for the **Forklane** backend. It includes the Authentication and Notifications features.
 
 - **Base URL:** `http://127.0.0.1:8000`
 - **Format:** All request and response bodies are JSON
